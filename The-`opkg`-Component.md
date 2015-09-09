@@ -28,12 +28,12 @@ the `opkg` component will:
     PATH=/opt/bin:/opt/usr/bin:/opt/sbin:/opt/usr/sbin:/bin:/sbin:/usr/bin:/usr/sbin
     LD_LIBRARY_PATH=/opt/lib:/opt/usr/lib:/lib:/usr/lib
 
-### /opt/etc/init.d
+### init.d
 
-### /opt/etc/ndm/wan.d
+### ndm/wan.d
 
-### /opt/etc/ndm/user.d
+### ndm/user.d
 
-### /opt/etc/ndm/netfilter.d
+### ndm/netfilter.d
 
-### /opt/etc/ndm/time.d
+### ndm/time.d
