@@ -1,5 +1,3 @@
-# NDM Systems Feed
-
 This is an OpenWrt compatible [feed](http://wiki.openwrt.org/doc/devel/feeds) — the collection of open package recipes for NDM Systems Buildroot.
 
 ## Installation
