@@ -23,7 +23,17 @@ the `opkg` component will:
 
 ## Hook Scripts
 
-Scripts are executed with predefined `PATH` and `LD_LIBRARY_PATH` environment variables for preferred selection of executables and dynamic libraries from `/opt`:
+`PATH` and `LD_LIBRARY_PATH` variables are predefined for selection of executables and dynamic libraries from `/opt`:
 
     PATH=/opt/bin:/opt/usr/bin:/opt/sbin:/opt/usr/sbin:/bin:/sbin:/usr/bin:/usr/sbin
     LD_LIBRARY_PATH=/opt/lib:/opt/usr/lib:/lib:/usr/lib
+
+### /opt/etc/init.d
+
+### /opt/etc/ndm/wan.d
+
+### /opt/etc/ndm/user.d
+
+### /opt/etc/ndm/netfilter.d
+
+### /opt/etc/ndm/time.d
