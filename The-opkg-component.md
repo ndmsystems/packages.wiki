@@ -1,0 +1,1 @@
+The `opkg` component must be installed on the router to be able to use open packages (`*.ipk`).
