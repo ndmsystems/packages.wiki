@@ -39,4 +39,4 @@ Installed packages can be selected in `make menuconfig` and built using `make`. 
     
 ## Usage
 
-[The opkg component](https://github.com/ndmsystems/packages/wiki/The-opkg-component) must be installed on the router to be able to use open packages.
+[The opkg component](https://github.com/ndmsystems/packages/wiki/The-opkg-component) must be installed on the target to use open packages.
