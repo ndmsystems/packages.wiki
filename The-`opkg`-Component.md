@@ -71,11 +71,36 @@ dropbear
 | `$mask`      | interface subnet mask |
 | `$gateway`   | WAN gateway IP address |
 
-When the internet connection is down, the `wan.d` scripts are executed with all above variables undefined.
+When the internet connection is down the `wan.d` scripts are executed with all above variables undefined.
 
-If the internet connection has been established before mounting `/opt`, the `wan.d` scripts are executed right after `init.d`.
+If the internet connection has been established before mounting `/opt` the `wan.d` scripts are executed right after `init.d`.
 
 ### ndm/user.d
+
+`/opt/etc/ndm/user.d` scripts are executed when `/etc/passwd` and `/etc/group` are refreshed by the core system. Add scripts to `user.d` if you need to modify `/etc/passwd` or `/etc/group`. Otherwise, any changes to these files will be overwritten.
+
+| Variable     | Description |
+|--------------|-------------|
+| `$user`      | user name, if added through the core system |
+
+When a user is deleted the `user.d` scripts are executed with undefined `$user`.
+
+For example, you can create home directories using the `user.d` hook as follows:
+
+```sh
+#!/bin/sh
+
+home=/opt/home
+
+[ -z "$user" ] && exit 0       # $user is undefined
+[ -d $home/$user ] && exit 0   # home already exists
+
+if mkdir -p $home/$user; then
+    chmod 0755 $home
+    chmod 0700 $home/$user
+    chown $user $home/$user
+fi
+```
 
 ### ndm/netfilter.d
 
