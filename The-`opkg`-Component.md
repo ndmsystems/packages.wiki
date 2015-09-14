@@ -112,7 +112,7 @@ fi
 
 For example, you can add some mangle rules as follows:
 
-```
+```sh
 #!/bin/sh
 
 [ "$table" != "mangle" ] && exit 0   # check the table name
