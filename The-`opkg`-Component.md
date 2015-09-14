@@ -122,3 +122,5 @@ iptables -A PREROUTING -i br0 -t mangle -p tcp --dport 23 -j MARK --set-mark 1
 ```
 
 ### ndm/time.d
+
+`/opt/etc/ndm/time.d` scripts are called when the system time is changed.
