@@ -104,4 +104,21 @@ fi
 
 ### ndm/netfilter.d
 
+`/opt/etc/ndm/netfilter.d` scripts are executed when the system rewrites a netfilter table. The `netfilter.d` hooks can modify the table using `iptables`. The `$table` variable should be checked to prevent rule duplicates.
+
+| Variable     | Description |
+|--------------|-------------|
+| `$table`     | netfilter table, such as `filter`, `nat` or `mangle` |
+
+For example, you can add some mangle rules as follows:
+
+```
+#!/bin/sh
+
+[ "$table" != "mangle" ] && exit 0   # check the table name
+
+iptables -A PREROUTING -i br0 -t mangle -p tcp --dport 22 -j MARK --set-mark 1
+iptables -A PREROUTING -i br0 -t mangle -p tcp --dport 23 -j MARK --set-mark 1
+```
+
 ### ndm/time.d
