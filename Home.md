@@ -39,4 +39,4 @@ Installed packages can be selected in `make menuconfig` and built using `make`. 
     
 ## Usage
 
-[The opkg component](The-opkg-component) must be installed on the target to use open packages.
+[The opkg component](The-%60opkg%60-Component) must be installed on the target to use open packages.
