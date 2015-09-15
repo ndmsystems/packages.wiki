@@ -1,10 +1,10 @@
-# The NDM Systems Feed
+# NDM Systems Feed
 
-The NDM Systems Feed is an OpenWrt compatible [feed](http://wiki.openwrt.org/doc/devel/feeds) — the collection of open package recipes for the [NDM Systems Buildroot](The-NDM-Systems-Buildroot).
+The NDM Systems Feed is an OpenWrt compatible [feed](http://wiki.openwrt.org/doc/devel/feeds) — the collection of open package recipes for the [NDM Systems Buildroot](NDM-Systems-Buildroot).
 
 ## Installation
 
-Install and [configure the Buildroot](The-NDM-Systems-Buildroot#configuration). Make sure the following line is added to the `feeds.conf` (or `feeds.conf.default` when `feeds.conf` does not exist):
+Install and [configure the Buildroot](NDM-Systems-Buildroot#configuration). Make sure the following line is added to the `feeds.conf` (or `feeds.conf.default` when `feeds.conf` does not exist):
 
     src-git ndmfeed https://github.com/ndmsystems/packages.git
 
@@ -39,4 +39,4 @@ Installed packages can be selected in `make menuconfig` and built using `make`. 
     
 ## Usage
 
-[The opkg component](The-%60opkg%60-Component) must be installed on the target to use open packages.
+[The opkg component](Opkg-Component) must be installed on the target to use open packages.
