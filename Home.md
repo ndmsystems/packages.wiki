@@ -29,23 +29,20 @@ Installed packages can be selected in `make menuconfig` and built using `make`.
 Depending on how many packages you selected, compilation takes up to 30 minutes. Compiled binaries will be compressed into `*.ipk` archives and copied to the `bin/<target>/packages` directory. For example,
 
     $ ls bin/rt6xxx/packages/
-    base-files_117-unknown_kn_rb.ipk    kmod-ppp_2.6.36-1_kn_rb.ipk
-    busybox_1.19.3-8_kn_rb.ipk          kmod-pppoe_2.6.36-1_kn_rb.ipk
-    dropbear_0.52_kn_rb.ipk             kmod-usb-ohci_2.6.36-1_kn_rb.ipk
-    glib2_2.26.1-3_kn_rb.ipk            kmod-usb-printer_2.6.36-1_kn_rb.ipk
-    ip_2.6.37-1_kn_rb.ipk               kmod-usb-serial_2.6.36-1_kn_rb.ipk
-    kernel-kn_rb-2.6.36-1.img           kmod-usb-serial-ftdi_2.6.36-1_kn_rb.ipk
-    kmod-ipsec_2.6.36-1_kn_rb.ipk       kmod-usb-serial-option_2.6.36-1_kn_rb.ipk
-    kmod-ipsec4_2.6.36-1_kn_rb.ipk      kmod-usb-serial-pl2303_2.6.36-1_kn_rb.ipk
+    base-files_117-unknown_kng_rb.ipk  kmod-ppp_2.6.36-1_kng_rb.ipk
+    busybox_1.19.3-8_kng_rb.ipk        kmod-pppoe_2.6.36-1_kng_rb.ipk
+    dropbear_0.52_kng_rb.ipk           kmod-usb-ohci_2.6.36-1_kng_rb.ipk
+    glib2_2.26.1-3_kng_rb.ipk          kmod-usb-printer_2.6.36-1_kng_rb.ipk
+    ip_2.6.37-1_kng_rb.ipk             kmod-usb-serial_2.6.36-1_kng_rb.ipk
     ...
-    libc_-1_kn_rb.ipk                   opkg_618-2_kn_rb.ipk
-    libgcc_-1_kn_rb.ipk                 Packages
-    libiconv_7_kn_rb.ipk                Packages.gz
-    libndm_2.06.A.2.0-6_kn_rb.ipk       pam_ndm_2.06.A.2.0-6_kn_rb.ipk
-    libpam_1.1.8-3_kn_rb.ipk            ttywatch_0.14-1_kn_rb.ipk
-    libpopt_1.16-1_kn_rb.ipk            zlib_1.2.8-1_kn_rb.ipk
-    libpthread_-1_kn_rb.ipk                    
-    librt_-1_kn_rb.ipk
+    libc_-1_kng_rb.ipk                 opkg_618-2_kng_rb.ipk
+    libgcc_-1_kng_rb.ipk               Packages
+    libiconv_7_kng_rb.ipk              Packages.gz
+    libndm_2.06.A.2.0-8_kng_rb.ipk     pam_ndm_2.06.A.2.0-8_kng_rb.ipk
+    libpam_1.1.8-3_kng_rb.ipk          ttywatch_0.14-1_kng_rb.ipk
+    libpopt_1.16-1_kng_rb.ipk          zlib_1.2.8-1_kng_rb.ipk
+    libpthread_-1_kng_rb.ipk                    
+    librt_-1_kng_rb.ipk
     
 ## Usage
 
