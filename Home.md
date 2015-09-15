@@ -1,8 +1,10 @@
-This is an OpenWrt compatible [feed](http://wiki.openwrt.org/doc/devel/feeds) — the collection of open package recipes for NDM Systems Buildroot.
+# The NDM Systems Feed
+
+This is an OpenWrt compatible [feed](http://wiki.openwrt.org/doc/devel/feeds) — the collection of open package recipes for the [NDM Systems Buildroot](/ndmsystems/packages/wiki/The-NDM-Systems-Buildroot).
 
 ## Installation
 
-After unpacking the Buildroot make sure the following line is added to the `feeds.conf` (or `feeds.conf.default` when `feeds.conf` does not exist):
+Install and [configure the Buildroot](/ndmsystems/packages/wiki/The-NDM-Systems-Buildroot#Configuration). Make sure the following line is added to the `feeds.conf` (or `feeds.conf.default` when `feeds.conf` does not exist):
 
     src-git ndmfeed https://github.com/ndmsystems/packages.git
 
