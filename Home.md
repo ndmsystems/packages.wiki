@@ -46,4 +46,4 @@ Depending on how many packages you selected, compilation takes up to 30 minutes.
     
 ## Usage
 
-Copy the `*.ipk` files to the `install` directory of the USB flash disk. Read the [opkg component](Opkg-Component) manual for detailed instructions.
+Copy the `*.ipk` files to the `install` directory of your USB flash disk. Read the [opkg component](Opkg-Component) manual for detailed instructions.
