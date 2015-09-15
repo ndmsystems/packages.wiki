@@ -4,7 +4,7 @@ The NDM Systems Feed is an OpenWrt compatible [feed](http://wiki.openwrt.org/doc
 
 ## Installation
 
-Install and [configure the Buildroot](NDM-Systems-Buildroot#configuration). Make sure the following line is added to the `feeds.conf` (or `feeds.conf.default` when `feeds.conf` does not exist):
+[Install and configure](NDM-Systems-Buildroot) the Buildroot. Make sure the following line is added to the `feeds.conf` (or `feeds.conf.default` when `feeds.conf` does not exist):
 
     src-git ndmfeed https://github.com/ndmsystems/packages.git
 
