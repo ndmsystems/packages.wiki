@@ -1,18 +1,18 @@
 # The NDM Systems Feed
 
-This is an OpenWrt compatible [feed](http://wiki.openwrt.org/doc/devel/feeds) — the collection of open package recipes for the [NDM Systems Buildroot](/ndmsystems/packages/wiki/The-NDM-Systems-Buildroot).
+The NDM Systems Feed is an OpenWrt compatible [feed](http://wiki.openwrt.org/doc/devel/feeds) — the collection of open package recipes for the [NDM Systems Buildroot](The-NDM-Systems-Buildroot).
 
 ## Installation
 
-Install and [configure the Buildroot](/ndmsystems/packages/wiki/The-NDM-Systems-Buildroot#Configuration). Make sure the following line is added to the `feeds.conf` (or `feeds.conf.default` when `feeds.conf` does not exist):
+Install and [configure the Buildroot](The-NDM-Systems-Buildroot#Configuration). Make sure the following line is added to the `feeds.conf` (or `feeds.conf.default` when `feeds.conf` does not exist):
 
     src-git ndmfeed https://github.com/ndmsystems/packages.git
 
-The `scripts/feeds update` command downloads the packages from this repository to `feeds/ndmfeed`. It then parses the package information into an index file used by the list and search commands:
+The `scripts/feeds update` command downloads the packages to `feeds/ndmfeed`. It then parses the package information into an index file used by the `list` and `search` commands.
 
     $ scripts/feeds update -a
 
-The `scripts/feeds install` command installs the applicable packages and any packages on which the applicable packages depend. All packages can be installed using:
+The `scripts/feeds install` command installs the applicable packages and any packages on which they depend. All packages can be installed using:
 
     $ scripts/feeds install -a
 
@@ -39,4 +39,4 @@ Installed packages can be selected in `make menuconfig` and built using `make`. 
     
 ## Usage
 
-[The opkg component](https://github.com/ndmsystems/packages/wiki/The-opkg-component) must be installed on the target to use open packages.
+[The opkg component](The-opkg-component) must be installed on the target to use open packages.
