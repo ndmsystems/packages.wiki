@@ -38,4 +38,4 @@ Load buildroot configuration for the selected device:
 
 ## Usage
 
-The main purpose of the buildroot is to build packages. [Download and install](Home) packages from the feed, and use the [opkg component](The-%60opkg%60-Component) to run them on your device.
+The main purpose of the buildroot is to build packages. [Download and install](Home) packages from the feed, and use the [opkg component](Opkg-Component) to run them on your device.
