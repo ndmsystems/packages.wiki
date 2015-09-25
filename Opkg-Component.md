@@ -60,6 +60,8 @@ fi
 dropbear
 ```
 
+To make it compatible with Sys-V like init systems, `/opt/etc/init.d` scripts are called with the `start` command line argument.
+
 ### ndm/wan.d
 
 `/opt/etc/ndm/wan.d/` event scripts are executed once a new internet connection is available.
