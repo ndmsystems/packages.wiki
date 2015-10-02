@@ -123,6 +123,41 @@ iptables -A PREROUTING -i br0 -t mangle -p tcp --dport 22 -j MARK --set-mark 1
 iptables -A PREROUTING -i br0 -t mangle -p tcp --dport 23 -j MARK --set-mark 1
 ```
 
+### ndm/usb.d
+
+`/opt/etc/ndm/usb.d` scripts are executed when a USB dongle is attached or detached. The script command line argument is `start` or `stop` respectively. The following environment variables are defined to let you identify the dongle.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$usb_device`  | Path to the `/proc/bus/usb` device |
+| `$usb_devpath` | Path in sysfs |
+| `$usb_vendor`  | USB vendor ID |
+| `$usb_model`   | USB model ID |
+| `$usb_port`    | USB port number |
+
+For example, you can dump USB variables to a file:
+
+```sh
+#!/bin/sh
+
+( echo "==="; env | grep '^usb_' ) >> /opt/tmp/usb.log
+```
+
+The `usb.log` will be:
+
+```
+===
+usb_devpath=/devices/platform/rt3xxx-ohci/usb2/2-2
+usb_model=3428
+usb_port=2
+usb_vendor=0586
+usb_devname=bus/usb/002/002
+usb_device=/proc/bus/usb/002/002
+===
+usb_devpath=/devices/platform/rt3xxx-ohci/usb2/2-2/2-2:1.0
+usb_model=3428
+...
+```
 ### ndm/time.d
 
 `/opt/etc/ndm/time.d` scripts are called when the system time is changed.
