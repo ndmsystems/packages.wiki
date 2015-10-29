@@ -9,7 +9,7 @@ The Buildroot works on Linux. It is recommended that you use a Linux distributio
 Install [git](https://en.wikipedia.org/wiki/Git%20(software)), to download the package source code, and [build tools](https://en.wikipedia.org/wiki/GNU%20build%20system) to do the cross-compilation process:
 
     sudo apt-get update
-    sudo apt-get install git-core build-essential libssl-dev libncurses5-dev unzip
+    sudo apt-get install git-core build-essential libssl-dev libncurses5-dev libfile-mimeinfo-perl unzip
 
 Obtain the buildroot distribution from your equipment supplier. Extract the archive and change to the buildroot directory.
 
