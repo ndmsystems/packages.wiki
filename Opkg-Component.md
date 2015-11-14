@@ -133,6 +133,7 @@ iptables -A PREROUTING -i br0 -t mangle -p tcp --dport 23 -j MARK --set-mark 1
 | `$usb_devpath` | Path in sysfs |
 | `$usb_vendor`  | USB vendor ID |
 | `$usb_model`   | USB model ID |
+| `$usb_subsystem` | USB subsystem |
 | `$usb_port`    | USB port number |
 
 For example, you can dump USB variables to a file:
@@ -153,6 +154,7 @@ usb_port=2
 usb_vendor=0586
 usb_devname=bus/usb/002/002
 usb_device=/proc/bus/usb/002/002
+usb_subsystem=net
 ===
 usb_devpath=/devices/platform/rt3xxx-ohci/usb2/2-2/2-2:1.0
 usb_model=3428
