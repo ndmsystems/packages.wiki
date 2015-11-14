@@ -3,7 +3,7 @@ The `opkg` component must be installed on the target to use open packages.
 The component will:
  * add `opkg` configuration commands
  * mount a USB filesystem to `/opt`
- * inflate `*.ipk` files from the `/opt/install` directory
+ * inflate `*.ipk` and `*.tar.gz` files from the `/opt/install` directory
  * execute hook scripts
 
 ## Configuration
@@ -19,12 +19,12 @@ the `opkg` component will:
 
  1. Mount the `OPT_LABEL` filesystem to `/opt`.
  2. If the `/opt/install` directory exists, inflate all `/opt/install/*.ipk` files to `/opt`.
- 3. Execute `/opt/etc/init.d/*` scripts in alphabetic order.
+ 3. Execute `/opt/etc/initrc`.
 
 ## Hook Scripts
 
 Hook scripts are located in:
- * `/opt/etc/init.d/` — startup scripts
+ * `/opt/etc/initrc` — startup script
  * `/opt/etc/ndm/*.d/` — event handlers
 
 Script directories and environment variables are described in specific sections below.
@@ -36,9 +36,9 @@ Script directories and environment variables are described in specific sections 
 
 The `/opt` prefix is always implied in the hook script shebang. That is, both `#!/bin/sh` and `#!/opt/bin/sh` will execute the `/opt/bin/sh` interpreter.
 
-### init.d
+### initrc
 
-Initialization scripts are executed from `/opt/etc/init.d/` right after `/opt` is mounted. They can generate initial data, such as SSH secret keys, and start background processes.
+Initialization script `/opt/etc/initrc` is executed after `/opt` is mounted. It can execute some other init scripts, such as `/opt/etc/init.d/*` to start background processes. If `/opt/etc/initrc` is missing, the `opkg` component will execute `/opt/etc/init.d/*` in alphabetic order.
 
 For example, [dropbear](https://matt.ucc.asn.au/dropbear/dropbear.html) startup script might be:
 
@@ -60,7 +60,7 @@ fi
 dropbear
 ```
 
-To make it compatible with Sys-V like init systems, `/opt/etc/init.d` scripts are called with the `start` command line argument.
+To make it compatible with Sys-V like init systems, `/opt/etc/initrc` and `/opt/etc/init.d` scripts are called with the `start` command line argument. When the user wants to eject the `/opt` storage, `/opt/etc/initrc` is called with the `stop` argument.
 
 ### ndm/wan.d
 
@@ -75,7 +75,7 @@ To make it compatible with Sys-V like init systems, `/opt/etc/init.d` scripts ar
 
 When the internet connection is down the `wan.d` scripts are executed with all above variables undefined.
 
-If the internet connection has been established before mounting `/opt` the `wan.d` scripts are executed right after `init.d`.
+If the internet connection has been established before mounting `/opt` the `wan.d` scripts are executed right after `initrc`.
 
 ### ndm/user.d
 
