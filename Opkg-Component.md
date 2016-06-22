@@ -127,6 +127,8 @@ iptables -A PREROUTING -i br0 -t mangle -p tcp --dport 23 -j MARK --set-mark 1
 
 `/opt/etc/ndm/usb.d` scripts are executed when a USB dongle is attached or detached. The script command line argument is `start` or `stop` respectively. The following environment variables are defined to let you identify the dongle.
 
+Any device connected before execution of Opkg init script will trigger this callback scripts scheduled to be run at the execution of Opkg init script.
+
 | Variable       | Description |
 |----------------|-------------|
 | `$usb_device`  | Path to the `/proc/bus/usb` device |
@@ -160,6 +162,20 @@ usb_devpath=/devices/platform/rt3xxx-ohci/usb2/2-2/2-2:1.0
 usb_model=3428
 ...
 ```
+
+### ndm/fs.d
+`/opt/etc/ndm/fs.d` scripts are called when filesystem is mounted ($1 == `start` in this case) or preparing to be unmounted or unexpectedly ejected ($1 == `stop` in this case)
+
+| Variable       | Description |
+|----------------|-------------|
+| `$type`        | Filesystem type  |
+| `$name`        | Filesystem ID |
+| `$label`       | Filesystem / partition label |
+| `$directory`   | Filesystem mount directory (absolute path) |
+
+Filesystem type can be any of: `VFAT`, `EXFAT`, `NTFS`, `EXT2`, `EXT3`, `EXT4`, `HFSP`.
+Any filesystem mounted before execution of Opkg init script will trigger this callback scripts scheduled to be run at the execution of Opkg init script.
+
 ### ndm/time.d
 
 `/opt/etc/ndm/time.d` scripts are called when the system time is changed.
