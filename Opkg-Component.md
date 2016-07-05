@@ -182,4 +182,4 @@ Any filesystem mounted before execution of Opkg init script will trigger this ca
 
 ### ndm/button.d
 
-`/opt/etc/ndm/button.d` scripts are called when **Fn** and/or **WPS** button has been pressed. You have to configure detail from web interface first.
+`/opt/etc/ndm/button.d` scripts are called when **Fn** and/or **WPS** button has been pressed. You have to configure some details from web interface first.
