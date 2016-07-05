@@ -179,3 +179,7 @@ Any filesystem mounted before execution of Opkg init script will trigger this ca
 ### ndm/time.d
 
 `/opt/etc/ndm/time.d` scripts are called when the system time is changed.
+
+### ndm/button.d
+
+`/opt/etc/ndm/button.d` scripts are called when Fn annd/or WPS button pressed. You have to configure detail from web interface first.
