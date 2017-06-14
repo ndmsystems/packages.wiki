@@ -88,7 +88,7 @@ If the internet connection has been established before mounting `/opt` the `wan.
 
 | Variable     | Description |
 |--------------|-------------|
-| `$user`      | user name, if added through the core system |
+| `$user`      | user name with `OptWare` access, if added through the core system |
 
 When a user is deleted the `user.d` scripts are executed with undefined `$user`.
 
