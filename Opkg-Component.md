@@ -185,3 +185,19 @@ Any filesystem mounted before execution of Opkg init script will trigger this ca
 | `$action`        | Type of click | `click`, `double-click` or `hold` |
 
 You have to configure some details from web interface first.
+
+### ndm/schedule.d
+
+`/opt/etc/ndm/schedule.d` scripts are called with schedule events (if schedules defined via CLI).
+
+| 1st Parameter | Description |
+|---------------|-------------|
+| `start`       | start of scheduled task |
+| `stop`       |  end of scheduled task |
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$schedule`        | name of schedule |
+| `$elapsed`        | time (in seconds) taken for action |
