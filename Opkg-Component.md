@@ -1,10 +1,10 @@
 The `opkg` component must be installed on the target to use open packages.
 
 The component will:
- * add `opkg` configuration commands
- * mount a USB filesystem to `/opt`
- * inflate `*.ipk` and `*.tar.gz` files from the `/opt/install` directory
- * execute hook scripts
+ * add `opkg` configuration commands,
+ * mount a USB filesystem to `/opt`,
+ * inflate `*.ipk` and `*.tar.gz` files from the `/opt/install` directory,
+ * execute hook scripts.
 
 ## Configuration
 
@@ -167,7 +167,7 @@ Filesystem type can be any of: `VFAT`, `EXFAT`, `NTFS`, `EXT2`, `EXT3`, `EXT4` o
 | `$type`        | Filesystem type  | `EXT2` |
 | `$name`        | Filesystem ID | `583a7335-6ef8-460b-a4c1-43a2e5c70e71:` |
 | `$label`       | Filesystem / partition label | `SecondPart` |
-| `$directory`   | Filesystem mount directory (absolute path) | `tmp/mnt/SecondPart` |
+| `$directory`   | Filesystem mount directory (absolute path) | `/tmp/mnt/SecondPart` |
 
 Any filesystem mounted before execution of Opkg init script will trigger this callback scripts scheduled to be run at the execution of Opkg init script.
 
