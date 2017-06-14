@@ -10,7 +10,7 @@ The component will:
 
 The `opkg disk` command is used to specify the `/opt` filesystem. The filesystem can be identified by either UUID, or a volume label. For example,
 
-    (config)> opkg disk OPT_LABEL
+    (config)> opkg disk OPT_LABEL:
     Opkg::Manager: Disk is set to: OPT_LABEL.
     (config)> system configuration save
 
@@ -24,7 +24,7 @@ the `opkg` component will:
 ## Hook Scripts
 
 Hook scripts are located in:
- * `/opt/etc/initrc` — default startup script,
+ * `/opt/etc/initrc` — default startup script (can be defined via `opkg initrc` command),
  * `/opt/etc/ndm/*.d/` — event handlers.
 
 Script directories and environment variables are described in specific sections below.
