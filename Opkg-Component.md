@@ -160,6 +160,8 @@ Any device connected before execution of Opkg init script will trigger this call
 | `start`       | filesystem is mounted |
 | `stop`       | filesystem is preparing to be unmounted or unexpectedly ejected |
 
+Filesystem type can be any of: `VFAT`, `EXFAT`, `NTFS`, `EXT2`, `EXT3`, `EXT4` or `HFSP`.
+
 | Variable       | Description | Example |
 |----------------|-------------|---------|
 | `$type`        | Filesystem type  | `EXT2` |
@@ -167,13 +169,19 @@ Any device connected before execution of Opkg init script will trigger this call
 | `$label`       | Filesystem / partition label | `SecondPart` |
 | `$directory`   | Filesystem mount directory (absolute path) | `tmp/mnt/SecondPart` |
 
-Filesystem type can be any of: `VFAT`, `EXFAT`, `NTFS`, `EXT2`, `EXT3`, `EXT4`, `HFSP`.
 Any filesystem mounted before execution of Opkg init script will trigger this callback scripts scheduled to be run at the execution of Opkg init script.
 
 ### ndm/time.d
 
-`/opt/etc/ndm/time.d` scripts are called when the system time is changed.
+`/opt/etc/ndm/time.d` scripts are called when the system time is changed (synchronized via NTP).
 
 ### ndm/button.d
 
-`/opt/etc/ndm/button.d` scripts are called when **Fn** and/or **WPS** button has been pressed. You have to configure some details from web interface first.
+`/opt/etc/ndm/button.d` scripts are called when **Fn**, and/or **WPS** button(s) has been pressed.
+
+| Variable       | Description | Example |
+|----------------|-------------|---------|
+| `$button`        | Which button has been pressed  | `WLAN` |
+| `$action`        | Type of click | `click`, `double-click` or `hold` |
+
+You have to configure some details from web interface first.
