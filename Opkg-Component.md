@@ -31,7 +31,7 @@ Script directories and environment variables are described in specific sections 
 
 `PATH` and `LD_LIBRARY_PATH` variables are predefined for selection of executables and dynamic libraries from `/opt`:
 
-    PATH='/opt/bin:/opt/sbin:/opt/usr/bin:/opt/usr/sbin:/bin:/sbin:/usr/bin:/usr/sbin
+    PATH=/opt/bin:/opt/sbin:/opt/usr/bin:/opt/usr/sbin:/bin:/sbin:/usr/bin:/usr/sbin
     LD_LIBRARY_PATH=/opt/lib:/opt/usr/lib:/lib:/usr/lib
 
 The `/opt` prefix is always implied in the hook script shebang. That is, both `#!/bin/sh` and `#!/opt/bin/sh` will execute the `/opt/bin/sh` interpreter.
@@ -72,6 +72,11 @@ To make it compatible with Sys-V like init systems, `/opt/etc/initrc` and `/opt/
 | `$address`   | interface IP address |
 | `$mask`      | interface subnet mask |
 | `$gateway`   | WAN gateway IP address |
+
+| 1st Parameter | Description |
+|---------------|-------------|
+| `start`       | Internet connection established |
+| `stop`       | Internet connection terminated |
 
 When the internet connection is down the `wan.d` scripts are executed with all above variables undefined.
 
