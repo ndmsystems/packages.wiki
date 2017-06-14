@@ -130,43 +130,26 @@ iptables -A PREROUTING -i br0 -t mangle -p tcp --dport 23 -j MARK --set-mark 1
 
 ### ndm/usb.d
 
-`/opt/etc/ndm/usb.d` scripts are executed when a USB dongle is attached or detached. The script command line argument is `start` or `stop` respectively. The following environment variables are defined to let you identify the dongle.
+`/opt/etc/ndm/usb.d` scripts are executed when a USB dongle is attached or detached.
+ 
+| 1st Parameter | Description |
+|---------------|-------------|
+| `start`       | USB device attached |
+| `stop`       | USB device detached |
+
+The following environment variables are defined to let you identify the dongle.
+
+| Variable       | Description | Example |
+|----------------|-------------|---------|
+| `$usb_device`  | Path to the `/proc/bus/usb` device | `/proc/bus/usb/002/001` |
+| `$usb_devname`  | Name of device in `/proc/bus/usb` | `bus/usb/002/001` |
+| `$usb_devpath` | Path in sysfs | `/devices/platform/xhci-hcd/usb2` |
+| `$usb_model`   | USB model ID | `0003` |
+| `$usb_port`    | USB port number | `2` |
+| `$usb_vendor`  | USB vendor ID | `1d6b` |
 
 Any device connected before execution of Opkg init script will trigger this callback scripts scheduled to be run at the execution of Opkg init script.
 
-| Variable       | Description |
-|----------------|-------------|
-| `$usb_device`  | Path to the `/proc/bus/usb` device |
-| `$usb_devpath` | Path in sysfs |
-| `$usb_vendor`  | USB vendor ID |
-| `$usb_model`   | USB model ID |
-| `$usb_subsystem` | USB subsystem |
-| `$usb_port`    | USB port number |
-
-For example, you can dump USB variables to a file:
-
-```sh
-#!/bin/sh
-
-( echo "==="; env | grep '^usb_' ) >> /opt/tmp/usb.log
-```
-
-The `usb.log` will be:
-
-```
-===
-usb_devpath=/devices/platform/rt3xxx-ohci/usb2/2-2
-usb_model=3428
-usb_port=2
-usb_vendor=0586
-usb_devname=bus/usb/002/002
-usb_device=/proc/bus/usb/002/002
-usb_subsystem=net
-===
-usb_devpath=/devices/platform/rt3xxx-ohci/usb2/2-2/2-2:1.0
-usb_model=3428
-...
-```
 
 ### ndm/fs.d
 `/opt/etc/ndm/fs.d` scripts are called when filesystem is mounted ($1 == `start` in this case) or preparing to be unmounted or unexpectedly ejected ($1 == `stop` in this case)
