@@ -24,14 +24,14 @@ the `opkg` component will:
 ## Hook Scripts
 
 Hook scripts are located in:
- * `/opt/etc/initrc` — startup script
- * `/opt/etc/ndm/*.d/` — event handlers
+ * `/opt/etc/initrc` — default startup script,
+ * `/opt/etc/ndm/*.d/` — event handlers.
 
 Script directories and environment variables are described in specific sections below.
 
 `PATH` and `LD_LIBRARY_PATH` variables are predefined for selection of executables and dynamic libraries from `/opt`:
 
-    PATH=/opt/bin:/opt/usr/bin:/opt/sbin:/opt/usr/sbin:/bin:/sbin:/usr/bin:/usr/sbin
+    PATH='/opt/bin:/opt/sbin:/opt/usr/bin:/opt/usr/sbin:/bin:/sbin:/usr/bin:/usr/sbin
     LD_LIBRARY_PATH=/opt/lib:/opt/usr/lib:/lib:/usr/lib
 
 The `/opt` prefix is always implied in the hook script shebang. That is, both `#!/bin/sh` and `#!/opt/bin/sh` will execute the `/opt/bin/sh` interpreter.
