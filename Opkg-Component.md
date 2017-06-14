@@ -66,6 +66,11 @@ To make it compatible with Sys-V like init systems, `/opt/etc/initrc` and `/opt/
 
 `/opt/etc/ndm/wan.d/` event scripts are executed once a new internet connection is available.
 
+| 1st Parameter | Description |
+|---------------|-------------|
+| `start`       | Internet connection established |
+| `stop`       | Internet connection terminated |
+
 | Variable     | Description |
 |--------------|-------------|
 | `$interface` | WAN interface, such as `ppp0` |
@@ -73,10 +78,6 @@ To make it compatible with Sys-V like init systems, `/opt/etc/initrc` and `/opt/
 | `$mask`      | interface subnet mask |
 | `$gateway`   | WAN gateway IP address |
 
-| 1st Parameter | Description |
-|---------------|-------------|
-| `start`       | Internet connection established |
-| `stop`       | Internet connection terminated |
 
 When the internet connection is down the `wan.d` scripts are executed with all above variables undefined.
 
@@ -152,14 +153,19 @@ Any device connected before execution of Opkg init script will trigger this call
 
 
 ### ndm/fs.d
-`/opt/etc/ndm/fs.d` scripts are called when filesystem is mounted ($1 == `start` in this case) or preparing to be unmounted or unexpectedly ejected ($1 == `stop` in this case)
+`/opt/etc/ndm/fs.d` scripts are called when filesystem is mounted or preparing to be unmounted or unexpectedly ejected.
 
-| Variable       | Description |
-|----------------|-------------|
-| `$type`        | Filesystem type  |
-| `$name`        | Filesystem ID |
-| `$label`       | Filesystem / partition label |
-| `$directory`   | Filesystem mount directory (absolute path) |
+| 1st Parameter | Description |
+|---------------|-------------|
+| `start`       | filesystem is mounted |
+| `stop`       | filesystem is preparing to be unmounted or unexpectedly ejected |
+
+| Variable       | Description | Example |
+|----------------|-------------|---------|
+| `$type`        | Filesystem type  | `EXT2` |
+| `$name`        | Filesystem ID | `583a7335-6ef8-460b-a4c1-43a2e5c70e71:` |
+| `$label`       | Filesystem / partition label | `SecondPart` |
+| `$directory`   | Filesystem mount directory (absolute path) | `tmp/mnt/SecondPart` |
 
 Filesystem type can be any of: `VFAT`, `EXFAT`, `NTFS`, `EXT2`, `EXT3`, `EXT4`, `HFSP`.
 Any filesystem mounted before execution of Opkg init script will trigger this callback scripts scheduled to be run at the execution of Opkg init script.
