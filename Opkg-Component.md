@@ -201,3 +201,26 @@ The following environment variables are defined to let you identify the task det
 |----------------|-------------|
 | `$schedule`        | name of schedule |
 | `$elapsed`        | time (in seconds) taken for action |
+
+### ndm/openvpn-*.d
+`/opt/etc/ndm/openvpn-*.d/` scripts are called when OpenVPN in NDMS executes hook script (2.10+, only when ndm-mod-openvpn is installed and configured).
+
+List of scripts:
+* /opt/etc/ndm/openvpn-up.d/
+* /opt/etc/ndm/openvpn-tls-verify.d/
+* /opt/etc/ndm/openvpn-ipchange.d/
+* /opt/etc/ndm/openvpn-client-connect.d/
+* /opt/etc/ndm/openvpn-route-up.d/
+* /opt/etc/ndm/openvpn-client-disconnect.d/
+* /opt/etc/ndm/openvpn-down.d/
+* /opt/etc/ndm/openvpn-learn-address.d/
+
+For meanings of scripts one should consult with [official OpenVPN man page (section SCRIPTING AND ENVIRONMENTAL VARIABLES)](https://openvpn.net/index.php/open-source/documentation/manuals/65-openvpn-20x-manpage.html#lbAP)
+
+All environmental variables set by OpenVPN itself (described [here](https://openvpn.net/index.php/open-source/documentation/manuals/65-openvpn-20x-manpage.html#lbAS)) are preserved as is and passed to opkg hook scripts. Scripts are invoked with first parameter(`$1`) == `hook`. All arguments from original hook execution are passed as additional environment variables.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$ndm_opkg_id`        | NDMS ID of interface, for example `OpenVPN0` |
+| `$ndm_opkg_argc`      | count of arguments in original hook invocation |
+| `$ndm_opkg_arg_N`     | value of argument `N`, where `N` is a number within [`0`..`$ndm_opkg_argc`] |
