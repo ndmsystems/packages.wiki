@@ -18,7 +18,7 @@ NTFS and EXT2/3 filesystems are supported. Once the `opkg disk` is configured an
 the `opkg` component will:
 
  1. Mount the `OPT_LABEL` filesystem to `/opt`.
- 2. If the `/opt/install` directory exists, inflate all `/opt/install/*.ipk` files to `/opt`.
+ 2. If the `/opt/install` directory exists, inflate all `/opt/install/*.ipk` files to `/opt`. This unpack should be finished in 120 seconds or it will be finished by timeout.
  3. Execute `/opt/etc/initrc`.
 
 ## Hook Scripts
@@ -35,6 +35,10 @@ Script directories and environment variables are described in specific sections 
     LD_LIBRARY_PATH=/opt/lib:/opt/usr/lib:/lib:/usr/lib
 
 The `/opt` prefix is always implied in the hook script shebang. That is, both `#!/bin/sh` and `#!/opt/bin/sh` will execute the `/opt/bin/sh` interpreter.
+
+There's 24 seconds timeout on every script to be executed.
+
+All hook scripts started in one queue, i.e. while `/opt/etc/ndm/wan.d/01-one.sh` is still running, no any other scripts will be started neither from `/opt/etc/ndm/wan.d/` nor from `/opt/etc/ndm/netfilter.d/`.
 
 ### initrc
 
