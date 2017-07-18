@@ -206,6 +206,61 @@ The following environment variables are defined to let you identify the task det
 | `$schedule`        | name of schedule |
 | `$elapsed`        | time (in seconds) taken for action |
 
+
+### ndm/ifcreated.d
+
+`/opt/etc/ndm/ifcreated.d` scripts are called when NDM interface is created. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$id`          | NDM interface ID |
+| `$system_name` | Linux-specific interface name |
+
+### ndm/ifdestroyed.d
+
+`/opt/etc/ndm/ifdestroyed.d` scripts are called when NDM interface is removed. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$id`          | NDM interface ID |
+| `$system_name` | Linux-specific interface name |
+
+### ndm/ifipchanged.d
+
+`/opt/etc/ndm/ifipchanged.d` scripts are called when IP address or subnet of NDM interface is changed. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$id`          | NDM interface ID |
+| `$system_name` | Linux-specific interface name |
+| `$address`     | New IPv4 address |
+| `$mask`        | New IPv4 network mask |
+| `$link`        | Interface current link status, can be `up` or `down` |
+| `$connected`   | Interface current connection status, can be `yes` or `no` |
+| `$up`          | Interface current status, can be `up` or `down` |
+| `$global`      | Interface current global priority, can be zero for non-global interfaces and > 0 when interface is global |
+
+### ndm/ifstatechanged.d
+
+`/opt/etc/ndm/ifstatechanged.d` scripts are called when status of NDM interface is changed. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$id`          | NDM interface ID |
+| `$system_name` | Linux-specific interface name |
+| `$link`        | Interface current link status, can be `up` or `down` |
+| `$connected`   | Interface current connection status, can be `yes` or `no` |
+| `$up`          | Interface current status, can be `up` or `down` |
+| `$change`      | Source of changes, can be `link`, `connected`, `up` or `config` |
+
 ### ndm/openvpn-*.d
 `/opt/etc/ndm/openvpn-*.d/` scripts are called when OpenVPN in NDMS executes hook script (2.10+, only when ndm-mod-openvpn is installed and configured).
 
