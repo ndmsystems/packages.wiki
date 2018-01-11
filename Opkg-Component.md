@@ -116,10 +116,11 @@ fi
 
 ### ndm/netfilter.d
 
-`/opt/etc/ndm/netfilter.d` scripts are executed when the system rewrites a netfilter table. The `netfilter.d` hooks can modify the table using `iptables`. The `$table` variable should be checked to prevent rule duplicates.
+`/opt/etc/ndm/netfilter.d` scripts are executed when the system rewrites a netfilter table. The `netfilter.d` hooks can modify the table using `iptables`. The `$table` and `$type` variables should be checked to prevent rule duplicates.
 
 | Variable     | Description |
 |--------------|-------------|
+| `$type`      | netfilter protocol, such as `iptables` for IPv4 or `ip6tables` for IPv6 |
 | `$table`     | netfilter table, such as `filter`, `nat` or `mangle` |
 
 For example, you can add some mangle rules as follows:
