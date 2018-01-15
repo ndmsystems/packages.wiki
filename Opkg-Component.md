@@ -128,7 +128,7 @@ For example, you can add some mangle rules as follows:
 ```sh
 #!/bin/sh
 
-[ "$type" == "ip6table" ] && exit 0   # check the protocol type in backward-compatible way
+[ "$type" == "ip6tables" ] && exit 0   # check the protocol type in backward-compatible way
 [ "$table" != "mangle" ] && exit 0   # check the table name
 
 iptables -A PREROUTING -i br0 -t mangle -p tcp --dport 22 -j MARK --set-mark 1
