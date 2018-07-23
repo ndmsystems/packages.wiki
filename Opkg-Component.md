@@ -208,6 +208,19 @@ The following environment variables are defined to let you identify the task det
 | `$schedule`        | name of schedule |
 | `$elapsed`        | time (in seconds) taken for action |
 
+### ndm/neighbour.d
+
+`/opt/etc/ndm/neighbour.d` scripts are called with certain network neighbor events. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$id`          | unique ID of neighbour since boot |
+| `$action`      | neighbour action(`new`, `del` or `update`)   |
+| `$update`      | type of update (if any): `ip6list` for updating list of IPv6 addresses per neighbour, `wireless` for changing media type (e. g. roaming between access-points), `mac` (if real MAC is changed, e. g. on repeaters with MAT) and `none` |
+| `$address`     | address family - `ipv4` or `ipv6` |
+
 
 ### ndm/ifcreated.d
 
