@@ -276,6 +276,108 @@ The following environment variables are defined to let you identify the task det
 | `$up`          | Interface current status, can be `up` or `down` |
 | `$change`      | Source of changes, can be `link`, `connected`, `up` or `config` |
 
+### ndm/PPTP_VPN_UP.d
+
+`/opt/etc/ndm/PPTP_VPN_UP.d` scripts are called when user is connected to PPTP VPN server. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$ndm_opg_id`  | User name |
+| `$iface`       | System interface (typically vpn*) |
+| `$remote`      | External IPv4 address of remote peer |
+| `$local`       | IPv4 address of remote peer inside tunnel |
+
+### ndm/PPTP_VPN_DOWN.d
+
+`/opt/etc/ndm/PPTP_VPN_DOWN.d` scripts are called when user is disconnected from PPTP VPN server. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$ndm_opg_id`  | User name |
+| `$iface`       | System interface (typically vpn*) |
+| `$remote`      | External IPv4 address of remote peer |
+| `$local`       | IPv4 address of remote peer inside tunnel |
+
+### ndm/SSTP_VPN_UP.d
+
+`/opt/etc/ndm/SSTP_VPN_UP.d` scripts are called when user is connected to SSTP VPN server. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$ndm_opg_id`  | User name |
+| `$iface`       | System interface (typically sstp*) |
+| `$remote`      | External IPv4 address of remote peer |
+| `$local`       | IPv4 address of remote peer inside tunnel |
+
+### ndm/SSTP_VPN_DOWN.d
+
+`/opt/etc/ndm/SSTP_VPN_DOWN.d` scripts are called when user is disconnected from SSTP VPN server. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$ndm_opg_id`  | User name |
+| `$iface`       | System interface (typically sstp*) |
+| `$remote`      | External IPv4 address of remote peer |
+| `$local`       | IPv4 address of remote peer inside tunnel |
+
+### ndm/L2TP_IPSEC_VPN_UP.d
+
+`/opt/etc/ndm/L2TP_IPSEC_VPN_UP.d` scripts are called when user is connected to L2TP/IPsec VPN server. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$ndm_opg_id`  | User name |
+| `$iface`       | System interface (typically l2tp*) |
+| `$remote`      | External IPv4 address of remote peer |
+| `$local`       | IPv4 address of remote peer inside tunnel |
+
+### ndm/L2TP_IPSEC_VPN_DOWN.d
+
+`/opt/etc/ndm/L2TP_IPSEC_VPN_DOWN.d` scripts are called when user is disconnected from L2TP/IPsec VPN server. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$ndm_opg_id`  | User name |
+| `$iface`       | System interface (typically l2tp*) |
+| `$remote`      | External IPv4 address of remote peer |
+| `$local`       | IPv4 address of remote peer inside tunnel |
+
+### ndm/VIP_VPN_UP.d
+
+`/opt/etc/ndm/VIP_VPN_UP.d` scripts are called when user is connected to Virtual IP VPN server. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$ndm_opg_id`  | User name |
+| `$remote`      | External IPv4 address of remote peer |
+| `$local`       | IPv4 address of remote peer inside tunnel |
+
+### ndm/VIP_VPN_DOWN.d
+
+`/opt/etc/ndm/VIP_VPN_DOWN.d` scripts are called when user is disconnected from Virtual IP VPN server. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$ndm_opg_id`  | User name |
+| `$remote`      | External IPv4 address of remote peer |
+| `$local`       | IPv4 address of remote peer inside tunnel |
+
 ### ndm/openvpn-*.d
 `/opt/etc/ndm/openvpn-*.d/` scripts are called when OpenVPN in NDMS executes hook script (2.10+, only when ndm-mod-openvpn is installed and configured).
 
