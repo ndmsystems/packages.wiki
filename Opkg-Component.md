@@ -276,6 +276,19 @@ The following environment variables are defined to let you identify the task det
 | `$up`          | Interface current status, can be `up` or `down` |
 | `$change`      | Source of changes, can be `link`, `connected`, `up` or `config` |
 
+### ndm/sms.d
+
+`/opt/etc/ndm/sms.d` scripts are called when SMS on UsbQmi interface is received. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$interface_id`| NDM interface ID |
+| `$message_id`  | SMS ID |
+
+Actual content of SMS can be retrieved via ci/rci (ndmq / jq commands) using supplied interface and message IDs.
+
 ### ndm/pptp_vpn_up.d
 
 `/opt/etc/ndm/pptp_vpn_up.d` scripts are called when user is connected to PPTP VPN server. Scripts are invoked with first parameter(`$1`) == `hook`.
