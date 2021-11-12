@@ -404,7 +404,7 @@ List of scripts:
 * /opt/etc/ndm/openvpn-down.d/
 * /opt/etc/ndm/openvpn-learn-address.d/
 
-For meanings of scripts one should consult with [official OpenVPN man page (section SCRIPTING AND ENVIRONMENTAL VARIABLES)](https://openvpn.net/index.php/open-source/documentation/manuals/65-openvpn-20x-manpage.html#lbAP)
+For meanings of scripts one should consult with [official OpenVPN man page (section SCRIPTING AND ENVIRONMENTAL VARIABLES)](https://openvpn.net/community-resources/reference-manual-for-openvpn-2-0/#scripting-and-environmental-variables)
 
 All environmental variables set by OpenVPN itself (described [here](https://openvpn.net/community-resources/reference-manual-for-openvpn-2-0/#scripting-and-environmental-variables)) are preserved as is and passed to opkg hook scripts. Scripts are invoked with first parameter(`$1`) == `hook`. All arguments from original hook execution are passed as additional environment variables.
 
