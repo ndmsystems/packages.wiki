@@ -218,7 +218,7 @@ The following environment variables are defined to let you identify the task det
 |----------------|-------------|
 | `$id`          | unique ID of neighbour since boot |
 | `$action`      | neighbour action(`new`, `del` or `update`)   |
-| `$update`      | type of update (if any): `ip6list` for updating list of IPv6 addresses per neighbour, `wireless` for changing media type (e. g. roaming between access-points), `mac` (if real MAC is changed, e. g. on repeaters with MAT) and `none` |
+| `$update`      | type of update (if any): `ip6list` for updating list of IPv6 addresses per neighbour, `wireless` for changing media type (e. g. roaming between access-points), `mac` (if real MAC is changed, e. g. on repeaters with MAT), `dhcp` (if DHCP info was updated) and `none` |
 | `$address`     | address family - `ipv4` or `ipv6` |
 
 
