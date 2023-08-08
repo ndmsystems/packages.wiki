@@ -246,7 +246,7 @@ The following environment variables are defined to let you identify the task det
 
 ### ndm/ifipchanged.d
 
-`/opt/etc/ndm/ifipchanged.d` scripts are called when IP address or subnet of NDM interface is changed. Scripts are invoked with first parameter(`$1`) == `hook`.
+`/opt/etc/ndm/ifipchanged.d` scripts are called when IPv4 address or subnet of NDM interface is changed. Scripts are invoked with first parameter(`$1`) == `hook`.
 
 The following environment variables are defined to let you identify the task details.
 
@@ -261,7 +261,25 @@ The following environment variables are defined to let you identify the task det
 | `$up`          | Interface current status, can be `up` or `down` |
 | `$global`      | Interface current global priority, can be zero for non-global interfaces and > 0 when interface is global |
 
-### ndm/ifstatechanged.d
+### ndm/ifip6changed.d (since 4.0)
+
+`/opt/etc/ndm/ifip6changed.d` scripts are called when IPv6 address or subnet of NDM interface is changed. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$id`          | NDM interface ID |
+| `$system_name` | Linux-specific interface name |
+| `$address`     | IPv6 address |
+| `$mask`        | IPv6 network mask |
+| `$link`        | Interface current link status, can be `up` or `down` |
+| `$connected`   | Interface current connection status, can be `yes` or `no` |
+| `$up`          | Interface current status, can be `up` or `down` |
+| `$action`      | Current change action, can be `add` or `delete` |
+| `$global`      | Interface current global priority, can be zero for non-global interfaces and > 0 when interface is global |
+
+### ndm/ifstatechanged.d (obsoleted since 4.0, kept only for backward compatibility)
 
 `/opt/etc/ndm/ifstatechanged.d` scripts are called when status of NDM interface is changed. Scripts are invoked with first parameter(`$1`) == `hook`.
 
@@ -275,6 +293,19 @@ The following environment variables are defined to let you identify the task det
 | `$connected`   | Interface current connection status, can be `yes` or `no` |
 | `$up`          | Interface current status, can be `up` or `down` |
 | `$change`      | Source of changes, can be `link`, `connected`, `up` or `config` |
+
+### ndm/iflayerchanged.d (new and primary from 4.0)
+
+`/opt/etc/ndm/iflayerchanged.d` scripts are called when status of NDM interface layer state is changed. Scripts are invoked with first parameter(`$1`) == `hook`.
+
+The following environment variables are defined to let you identify the task details.
+
+| Variable       | Description |
+|----------------|-------------|
+| `$id`          | NDM interface ID |
+| `$system_name` | Linux-specific interface name |
+| `$layer`       | Interface layer, can be `conf` (administrative from config), `link` (ethernet L2 / PPP), `ipv4` (got/lost IPv4 access), `ipv6` (got/lost IPv6 access), `ctrl` (802.1x or WebCaller status change)  |
+| `$level`   | Interface layer current status, can be `running`, `detached` (USB disconnect), `disabled`, `pending`, `running`  |
 
 ### ndm/sms.d
 
